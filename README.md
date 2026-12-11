@@ -8,7 +8,7 @@ Open `index.html` in a modern browser.
 
 ## Features
 
-- Automatic and manual turn-based idle combat.
+- Automatic real-time idle combat with manual attacks and abilities.
 - Four unlockable adventure regions with scaling enemies.
 - Hero levels, XP, health, mana, attack, defense, critical hits, and power.
 - Power Strike, optional Whirlwind, and Meditation skills.
