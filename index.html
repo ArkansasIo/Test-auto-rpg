@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10151f">
+<meta name="description" content="Idle Quest RPG — an incremental fantasy adventure.">
+<title>Idle Quest RPG</title>
+<style>
+:root{color-scheme:dark;--bg:#0d121b;--panel:#171f2c;--panel2:#202b3b;--line:#35445a;--gold:#f3c96b;--text:#e9eef7;--muted:#9ba9bc;--green:#79d6a0;--red:#ff7c7c;--blue:#82baff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2b3b 0,#0d121b 58%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:9px;background:linear-gradient(#29384c,#1c2736);padding:9px 12px}button:hover{border-color:var(--gold);filter:brightness(1.12)}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:linear-gradient(#a77a31,#76521f);border-color:#d8ac59;color:#fff6dc}button.active{border-color:var(--gold);box-shadow:0 0 0 1px #f3c96b55 inset}.app{max-width:1250px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px}.crest{font-size:32px}.brand h1{font:700 24px Georgia,serif;margin:0;color:var(--gold)}.sub{color:var(--muted);font-size:12px}.resources{display:flex;gap:8px;flex-wrap:wrap}.resource{background:#121a26;border:1px solid var(--line);border-radius:10px;padding:7px 11px;min-width:95px}.resource b{display:block;color:var(--gold);font-size:17px}.resource small{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(290px,.8fr);gap:14px}.panel{background:linear-gradient(145deg,#1a2432,#131b27);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 12px 35px #0003}.panel h2,.panel h3{font-family:Georgia,serif;margin:0 0 12px}.panel h2{color:var(--gold);font-size:20px}.panel h3{font-size:16px}.hero{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center}.portrait{height:112px;border-radius:12px;background:radial-gradient(circle,#536b85,#1a293a 65%);display:grid;place-items:center;font-size:62px;border:1px solid #71839b}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:#111925;border-radius:8px;padding:7px}.stat small{display:block;color:var(--muted)}.stat b{font-size:15px}.bar{height:10px;background:#0a1018;border-radius:20px;overflow:hidden;border:1px solid #344256;margin:5px 0 10px}.bar span{display:block;height:100%;width:50%;transition:width .25s;background:linear-gradient(90deg,#b8444b,#ff8585)}.bar.xp span{background:linear-gradient(90deg,#2672bd,#7bbaff)}.bar.mana span{background:linear-gradient(90deg,#5648ba,#a39aff)}.enemy{display:flex;align-items:center;gap:15px;padding:12px;background:#111925;border:1px solid #3a485b;border-radius:12px}.enemy-art{font-size:55px;width:76px;text-align:center}.enemy-info{flex:1;min-width:0}.enemy-info strong{font:700 18px Georgia,serif}.enemy-info small{color:var(--muted)}.combat-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab{padding:8px 12px}.tab-content{min-height:230px}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.item{padding:10px;background:#111925;border:1px solid var(--line);border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px 0}.item small{display:block;color:var(--muted)}.rarity-common{color:#cbd5e1}.rarity-uncommon{color:#78d69b}.rarity-rare{color:#75b7ff}.rarity-epic{color:#c49aff}.rarity-legendary{color:#ffc65e}.log{height:190px;overflow:auto;background:#0b111a;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:13px}.log p{margin:3px 0;color:#c5d0df}.log .good{color:var(--green)}.log .bad{color:var(--red)}.muted{color:var(--muted)}.footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:12px}.quest{padding:10px;background:#111925;border-radius:9px;margin:8px 0;border:1px solid var(--line)}.quest progress{width:100%;accent-color:var(--gold)}.notice{color:var(--muted);font-size:12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#26384c;border:1px solid var(--gold);border-radius:10px;padding:10px 16px;box-shadow:0 8px 30px #0008;z-index:5}.hidden{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.app{padding:11px}.resources{width:100%}.resource{flex:1}.hero{grid-template-columns:85px 1fr}.portrait{height:85px;font-size:48px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.brand h1{font-size:20px}.enemy{gap:8px}.enemy-art{width:54px;font-size:42px}.two{grid-template-columns:1fr}.resource{min-width:75px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="crest">⚔️</div><div><h1>Idle Quest RPG</h1><div class="sub">A realm of endless adventure · v2.0</div></div></div>
+ <div class="resources">
+  <div class="resource"><b id="gold">0</b><small>🪙 Gold</small></div>
+  <div class="resource"><b id="gems">0</b><small>💎 Gems</small></div>
+  <div class="resource"><b id="potions">0</b><small>🧪 Potions</small></div>
+ </div>
+</header>
+<div class="layout">
+<main>
+<section class="panel">
+ <h2>✦ Adventurer</h2>
+ <div class="hero"><div class="portrait" id="heroArt">🛡️</div><div><h3 id="heroName">Wanderer</h3><div class="muted" id="heroClass">Warrior · Level 1</div><div class="bar xp"><span id="xpBar"></span></div><div class="notice" id="xpText">0 / 100 XP</div></div></div>
+ <div class="stats" style="margin-top:12px">
+  <div class="stat"><small>❤️ Health</small><b id="hpText">100 / 100</b><div class="bar"><span id="hpBar"></span></div></div>
+  <div class="stat"><small>🔷 Mana</small><b id="mpText">30 / 30</b><div class="bar mana"><span id="mpBar"></span></div></div>
+  <div class="stat"><small>⚔️ Attack</small><b id="atk">8</b></div>
+  <div class="stat"><small>🛡️ Defense</small><b id="def">2</b></div>
+  <div class="stat"><small>💨 Critical</small><b id="crit">5%</b></div>
+  <div class="stat"><small>⭐ Power</small><b id="power">10</b></div>
+ </div>
+ <div class="combat-actions"><button class="primary" id="attackBtn">⚔️ Attack</button><button id="skillBtn">✨ Power Strike (8 MP)</button><button id="potionBtn">🧪 Use Potion</button><button id="retreatBtn">↩ Retreat</button></div>
+</section>
+<section class="panel" style="margin-top:14px">
+ <h2>☠️ Encounter</h2><div class="enemy"><div class="enemy-art" id="enemyArt">🐀</div><div class="enemy-info"><strong id="enemyName">Cave Rat</strong><div><small id="enemyLevel">Level 1 · Beast</small></div><div class="bar"><span id="enemyBar"></span></div><small id="enemyHp">24 / 24 HP</small></div></div>
+ <div class="combat-actions"><button id="nextEnemyBtn">Find another enemy</button><button id="autoBtn" class="active">⏸ Auto-battle: ON</button></div>
+ <p class="notice">Your hero fights automatically while auto-battle is enabled. You can also use abilities manually.</p>
+</section>
+<section class="panel" style="margin-top:14px">
+ <h2>📜 Adventure Log</h2><div class="log" id="log" aria-live="polite"></div>
+</section>
+</main>
+<aside>
+<section class="panel">
+ <h2>🏰 Character & Realm</h2>
+ <div class="tabs" id="tabs">
+  <button class="tab active" data-tab="character">Character</button><button class="tab" data-tab="gear">Gear</button><button class="tab" data-tab="skills">Skills</button><button class="tab" data-tab="quests">Quests</button><button class="tab" data-tab="shop">Shop</button>
+ </div><div class="tab-content" id="tabContent"></div>
+</section>
+<section class="panel" style="margin-top:14px">
+ <h2>🗺️ Expedition</h2><div id="zoneList"></div>
+</section>
+<section class="panel" style="margin-top:14px">
+ <h2>⬆️ Training</h2><p class="notice">Spend gold to permanently improve your adventurer.</p>
+ <div class="item"><div>⚔️ Strength<small>+2 attack per rank</small></div><button id="trainAtk">Train · <span id="atkCost">25</span> 🪙</button></div>
+ <div class="item"><div>🛡️ Vitality<small>+10 max health per rank</small></div><button id="trainHp">Train · <span id="hpCost">25</span> 🪙</button></div>
+ <div class="item"><div>🧠 Wisdom<small>+5 max mana per rank</small></div><button id="trainMp">Train · <span id="mpCost">25</span> 🪙</button></div>
+</section>
+</aside>
+</div>
+<footer class="footer"><span>Idle Quest RPG · Progress saves automatically on this device.</span><span><button id="saveBtn">Save now</button> <button id="exportBtn">Export save</button> <button id="resetBtn">Reset</button></span></footer>
+</div><div id="toast" class="toast hidden"></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const zones=[
+ {name:'Whispering Woods',level:1,emoji:'🌲',enemies:[['Cave Rat','🐀',24,5,3],['Forest Slime','🟢',30,6,4],['Wild Wolf','🐺',38,8,5]]},
+ {name:'Forgotten Crypt',level:5,emoji:'⚰️',enemies:[['Skeleton','💀',65,12,8],['Crypt Mage','🧙',75,15,10],['Grave Knight','🧟',105,19,13]]},
+ {name:'Ember Mountains',level:12,emoji:'🌋',enemies:[['Ash Drake','🐉',160,25,18],['Magma Golem','🗿',210,30,22],['Flame Wyrm','🔥',260,36,27]]},
+ {name:'Abyssal Citadel',level:22,emoji:'🏯',enemies:[['Void Stalker','👹',380,48,35],['Dread Guardian','👺',460,58,42],['Abyss Lord','😈',650,72,52]]}
+];
+const gearPool=[
+ {name:'Apprentice Blade',slot:'Weapon',atk:3,def:0,rarity:'common',cost:35},
+ {name:'Oakwood Shield',slot:'Offhand',atk:0,def:3,rarity:'uncommon',cost:45},
+ {name:'Hunter's Vest',slot:'Armor',atk:0,def:4,rarity:'uncommon',cost:60},
+ {name:'Runed Greatsword',slot:'Weapon',atk:9,def:0,rarity:'rare',cost:180},
+ {name:'Crown of Embers',slot:'Armor',atk:4,def:8,rarity:'epic',cost:350}
+];
+const base=()=>({name:'Wanderer',className:'Warrior',level:1,xp:0,gold:40,gems:0,potions:2,hp:100,maxHp:100,mp:30,maxMp:30,baseAtk:8,baseDef:2,crit:5,atkRank:0,hpRank:0,mpRank:0,kills:0,zone:0,auto:true,weapon:null,armor:null,offhand:null,skills:{power:true,cleave:false,regen:false},questClaimed:{},lastSeen:Date.now(),enemy:null,logs:[]});
+let s=base(),tab='character',autoTimer=null,saveTimer=null;
+function load(){try{const raw=localStorage.getItem('idleQuestSave');if(raw){const d=JSON.parse(raw);s={...base(),...d,skills:{...base().skills,...d.skills},questClaimed:d.questClaimed||{}};const elapsed=Math.min(8*60*60,Math.max(0,(Date.now()-(s.lastSeen||Date.now()))/1000));if(elapsed>10){const rate=Math.max(0.2,(s.baseAtk+gearAtk())/Math.max(3,enemy().hp/Math.max(1,enemy().atk)));const kills=Math.floor(elapsed*rate*.22);if(kills>0){s.kills+=kills;s.xp+=kills*(12+s.zone*7);s.gold+=kills*(8+s.zone*5);log('While you were away: '+kills+' victories and '+(kills*(8+s.zone*5))+' gold.','good');levelCheck();}}s.lastSeen=Date.now();}}catch(e){console.warn('Save could not be loaded',e)}}
+function gearAtk(){return (s.weapon?.atk||0)+(s.armor?.atk||0)+(s.offhand?.atk||0)}
+function gearDef(){return (s.weapon?.def||0)+(s.armor?.def||0)+(s.offhand?.def||0)}
+function atk(){return s.baseAtk+s.atkRank*2+gearAtk()+Math.floor(s.level*.8)}
+function def(){return s.baseDef+gearDef()+Math.floor(s.level*.35)}
+function enemy(){return s.enemy||makeEnemy()}
+function makeEnemy(){const z=zones[s.zone],e=z.enemies[Math.floor(Math.random()*z.enemies.length)],scale=1+Math.max(0,s.level-z.level)*.035;return {name:e[0],art:e[1],maxHp:Math.round(e[2]*scale),hp:Math.round(e[2]*scale),atk:Math.round(e[3]*scale),xp:Math.round(15+s.zone*10+s.level*2),gold:Math.round(7+s.zone*5+s.level),level:Math.max(z.level,s.level),type:'Enemy'}}
+function log(msg,type=''){s.logs.unshift({msg,type});s.logs=s.logs.slice(0,45);renderLog()}
+function notify(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),1800)}
+function save(){s.lastSeen=Date.now();try{localStorage.setItem('idleQuestSave',JSON.stringify(s));}catch(e){notify('Could not save: storage unavailable');return} }
+function levelCheck(){while(s.xp>=s.level*100){s.xp-=s.level*100;s.level++;s.maxHp+=14;s.maxMp+=5;s.baseAtk+=2;s.baseDef+=1;s.hp=s.maxHp;s.mp=s.maxMp;log('Level up! You reached level '+s.level+'.','good')}}
+function damageEnemy(amount,label){const e=enemy();const critical=Math.random()*100<s.crit;const hit=Math.max(1,Math.round(amount*(critical?1.8:1)));e.hp=Math.max(0,e.hp-hit);log(label+' dealt '+hit+' damage'+(critical?' — CRITICAL!':''), 'good');if(e.hp<=0)victory()}
+function victory(){const e=enemy();s.kills++;s.xp+=e.xp;s.gold+=e.gold;log('Defeated '+e.name+'! +'+e.xp+' XP, +'+e.gold+' gold.','good');if(Math.random()<.13){s.potions++;log('Found a health potion.','good')}if(Math.random()<.035){s.gems++;log('A precious gem dropped!','good')}levelCheck();s.enemy=null;spawn();checkQuests()}
+function spawn(){s.enemy=makeEnemy();render()}
+function hurt(){const e=enemy();if(e.hp<=0)return;const hit=Math.max(1,e.atk-def());s.hp-=hit;log(e.name+' hits you for '+hit+'.','bad');if(s.hp<=0){s.hp=Math.max(1,Math.floor(s.maxHp*.25));s.gold=Math.max(0,s.gold-Math.floor(s.gold*.05));s.mp=s.maxMp;log('You were defeated and revived at camp. Some gold was lost.','bad')}}
+function attack(){if(enemy().hp<=0){spawn();return}damageEnemy(atk(),'You attack');if(enemy().hp>0)hurt();render()}
+function skill(){if(s.mp<8){notify('Not enough mana');return}s.mp-=8;damageEnemy(atk()*2.2,'Power Strike');if(enemy().hp>0)hurt();render()}
+function potion(){if(s.potions<1){notify('No potions available');return}if(s.hp>=s.maxHp){notify('Health is already full');return}s.potions--;const heal=Math.min(s.maxHp-s.hp,Math.round(s.maxHp*.45));s.hp+=heal;log('Potion restored '+heal+' health.','good');render()}
+function checkQuests(){if(s.kills>=10&&!s.questClaimed.hunt){s.questClaimed.hunt=true;s.gold+=100;s.gems++;log('Quest complete: Woodland Menace. Reward: 100 gold and 1 gem.','good')}if(s.level>=5&&!s.questClaimed.veteran){s.questClaimed.veteran=true;s.gold+=250;s.potions+=2;log('Quest complete: Rising Hero. Reward: 250 gold and 2 potions.','good')}}
+function train(key){const cost=25+ s[key+'Rank']*35;if(s.gold<cost){notify('Not enough gold');return}s.gold-=cost;s[key+'Rank']++;if(key==='hp'){s.maxHp+=10;s.hp+=10}if(key==='mp'){s.maxMp+=5;s.mp+=5}log('Training complete: '+key.toUpperCase()+' rank '+s[key+'Rank']+'.','good');render()}
+function render(){const e=enemy();$('gold').textContent=Math.floor(s.gold).toLocaleString();$('gems').textContent=s.gems;$('potions').textContent=s.potions;$('heroName').textContent=s.name;$('heroClass').textContent=s.className+' · Level '+s.level;$('xpText').textContent=s.xp+' / '+(s.level*100)+' XP';$('xpBar').style.width=(s.xp/(s.level*100)*100)+'%';$('hpText').textContent=s.hp+' / '+s.maxHp;$('hpBar').style.width=(s.hp/s.maxHp*100)+'%';$('mpText').textContent=s.mp+' / '+s.maxMp;$('mpBar').style.width=(s.mp/s.maxMp*100)+'%';$('atk').textContent=atk();$('def').textContent=def();$('crit').textContent=s.crit+'%';$('power').textContent=atk()+def()+Math.floor(s.maxHp/10);$('enemyArt').textContent=e.art;$('enemyName').textContent=e.name;$('enemyLevel').textContent='Level '+e.level+' · '+(zones[s.zone].name);$('enemyHp').textContent=e.hp+' / '+e.maxHp+' HP';$('enemyBar').style.width=(e.hp/e.maxHp*100)+'%';$('autoBtn').textContent=s.auto?'⏸ Auto-battle: ON':'▶ Auto-battle: OFF';$('autoBtn').classList.toggle('active',s.auto);$('atkCost').textContent=25+s.atkRank*35;$('hpCost').textContent=25+s.hpRank*35;$('mpCost').textContent=25+s.mpRank*35;$('skillBtn').disabled=s.mp<8;$('potionBtn').disabled=s.potions<1;renderTab();renderZones();save()}
+function renderLog(){$('log').innerHTML=s.logs.map(x=>'<p class="'+x.type+'">'+escapeHtml(x.msg)+'</p>').join('')||'<p class="muted">Your adventure begins…</p>'}
+function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderZones(){$('zoneList').innerHTML=zones.map((z,i)=>'<div class="item"><div>'+z.emoji+' '+z.name+'<small>Recommended level '+z.level+'</small></div><button data-zone="'+i+'" '+(s.level<z.level?'disabled':'')+(s.zone===i?' class="active"':'')+'>'+(s.zone===i?'Exploring':s.level<z.level?'Locked':'Travel')+'</button></div>').join('');$('zoneList').querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>{s.zone=Number(b.dataset.zone);s.enemy=null;spawn();log('You travel to '+zones[s.zone].name+'.');render()})}
+function renderTab(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));let html='';if(tab==='character'){html='<h3>Adventurer Profile</h3><p><b>'+escapeHtml(s.name)+'</b> · '+s.className+'</p><div class="two"><div class="stat"><small>Victories</small><b>'+s.kills+'</b></div><div class="stat"><small>Level</small><b>'+s.level+'</b></div><div class="stat"><small>Attack training</small><b>'+s.atkRank+'</b></div><div class="stat"><small>Vitality training</small><b>'+s.hpRank+'</b></div></div><p class="notice">Your level increases health, mana, attack and defense. Critical hits deal 1.8× damage.</p><button id="renameBtn">Rename hero</button>'}if(tab==='gear'){html='<h3>Equipment</h3>'+['weapon','armor','offhand'].map(k=>'<div class="item"><div> '+({weapon:'⚔️ Weapon',armor:'🛡️ Armor',offhand:'🔰 Offhand'}[k])+'<small>'+(s[k]?escapeHtml(s[k].name)+' · ATK +'+s[k].atk+' · DEF +'+s[k].def:'Empty slot')+'</small></div><span>'+(s[k]?'Equipped':'—')+'</span></div>').join('')+'<h3>Available equipment</h3>'+gearPool.map((g,i)=>'<div class="item"><div><b class="rarity-'+g.rarity+'">'+g.name+'</b><small>'+g.slot+' · ATK +'+g.atk+' · DEF +'+g.def+'</small></div><button data-buy="'+i+'">'+g.cost+' 🪙</button></div>').join('')}if(tab==='skills'){html='<h3>Combat abilities</h3><div class="item"><div>✨ Power Strike<small>2.2× attack damage · costs 8 mana</small></div><b class="rarity-uncommon">Unlocked</b></div><div class="item"><div>🌪️ Whirlwind<small>3× attack damage · costs 18 mana</small></div><button id="unlockCleave" '+(s.skills.cleave?'disabled':'')+'>'+(s.skills.cleave?'Unlocked':'Unlock · 3 gems')+'</button></div><div class="item"><div>💚 Meditation<small>Restore 12% health and mana every 30 seconds</small></div><button id="unlockRegen" '+(s.skills.regen?'disabled':'')+'>'+(s.skills.regen?'Unlocked':'Unlock · 5 gems')+'</button></div>'}if(tab==='quests'){html='<h3>Realm challenges</h3><div class="quest"><b>🐾 Woodland Menace</b><p class="notice">Defeat 10 enemies. Progress: '+Math.min(10,s.kills)+'/10</p><progress value="'+Math.min(10,s.kills)+'" max="10"></progress><small>'+(s.questClaimed.hunt?'Completed · reward claimed':'Reward: 100 gold + 1 gem')+'</small></div><div class="quest"><b>⭐ Rising Hero</b><p class="notice">Reach level 5. Progress: '+Math.min(5,s.level)+'/5</p><progress value="'+Math.min(5,s.level)+'" max="5"></progress><small>'+(s.questClaimed.veteran?'Completed · reward claimed':'Reward: 250 gold + 2 potions')+'</small></div><div class="quest"><b>⚔️ Slay 50 foes</b><p class="notice">Lifetime victories: '+Math.min(50,s.kills)+'/50</p><progress value="'+Math.min(50,s.kills)+'" max="50"></progress></div>'}if(tab==='shop'){html='<h3>Wandering Merchant</h3><div class="item"><div>🧪 Health Potion<small>Restores 45% maximum health</small></div><button id="buyPotion">25 🪙</button></div><div class="item"><div>💎 Gem<small>Rare currency for skill training</small></div><button id="buyGem">150 🪙</button></div><p class="notice">Equipment and consumables purchased here are saved locally.</p>'}$('tabContent').innerHTML=html;const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn};bind('renameBtn',()=>{const n=prompt('Choose your adventurer name:',s.name);if(n&&n.trim()){s.name=n.trim().slice(0,22);render()}});$('tabContent').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buyGear(Number(b.dataset.buy)));bind('unlockCleave',()=>unlock('cleave',3));bind('unlockRegen',()=>unlock('regen',5));bind('buyPotion',()=>{if(s.gold<25)return notify('Not enough gold');s.gold-=25;s.potions++;render()});bind('buyGem',()=>{if(s.gold<150)return notify('Not enough gold');s.gold-=150;s.gems++;render()})}
+function buyGear(i){const g=gearPool[i];if(s.gold<g.cost)return notify('Not enough gold');s.gold-=g.cost;const key=g.slot==='Weapon'?'weapon':g.slot==='Armor'?'armor':'offhand';if(s[key])log('Replaced '+s[key].name+'.');s[key]={...g};log('Equipped '+g.name+'.','good');render()}
+function unlock(k,cost){if(s.gems<cost)return notify('Not enough gems');s.gems-=cost;s.skills[k]=true;log('New skill learned: '+(k==='cleave'?'Whirlwind':'Meditation')+'.','good');render()}
+function tick(){if(s.auto)attack();if(s.skills.regen){s.hp=Math.min(s.maxHp,s.hp+Math.ceil(s.maxHp*.004));s.mp=Math.min(s.maxMp,s.mp+1)}else s.mp=Math.min(s.maxMp,s.mp+.5);render()}
+$('attackBtn').onclick=attack;$('skillBtn').onclick=skill;$('potionBtn').onclick=potion;$('retreatBtn').onclick=()=>{s.hp=Math.max(1,Math.floor(s.hp*.8));s.enemy=null;spawn();log('You retreat and recover your footing.');render()};$('nextEnemyBtn').onclick=()=>{s.enemy=null;spawn()};$('autoBtn').onclick=()=>{s.auto=!s.auto;render()};$('trainAtk').onclick=()=>train('atk');$('trainHp').onclick=()=>train('hp');$('trainMp').onclick=()=>train('mp');$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;renderTab()}};$('saveBtn').onclick=()=>{save();notify('Game saved')};$('exportBtn').onclick=()=>{save();const blob=new Blob([JSON.stringify(s,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='idle-quest-save.json';a.click();URL.revokeObjectURL(url)};$('resetBtn').onclick=()=>{if(confirm('Delete your local save and start a new adventure?')){localStorage.removeItem('idleQuestSave');s=base();s.enemy=makeEnemy();s.logs=[];log('A new adventure begins.');render()}};window.addEventListener('beforeunload',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});load();if(!s.enemy)s.enemy=makeEnemy();render();log('Welcome, adventurer. Your quest begins in the Whispering Woods.');setInterval(tick,2200);setInterval(()=>{if(s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);if(s.mp<s.maxMp)s.mp=Math.min(s.maxMp,s.mp+1);render()},10000);setInterval(save,15000);
+})();
+</script>
+</body></html>
